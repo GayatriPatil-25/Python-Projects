@@ -1,0 +1,106 @@
+import random
+import tkinter as tk
+from tkinter import messagebox
+import time
+
+# Quiz Questions
+questions = [
+    {
+        "question": "What is the capital of India?",
+        "options": ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
+        "answer": "New Delhi"
+    },
+    {
+        "question": "Who developed Python?",
+        "options": ["Elon Musk", "Guido van Rossum", "Bill Gates", "Dennis Ritchie"],
+        "answer": "Guido van Rossum"
+    },
+    {
+        "question": "Which is the largest planet?",
+        "options": ["Earth", "Mars", "Jupiter", "Venus"],
+        "answer": "Jupiter"
+    },
+    {
+        "question": "Which language is most used for AI?",
+        "options": ["Python", "C", "Java", "Ruby"],
+        "answer": "Python"
+    },
+    {
+        "question": "2 + 2 = ?",
+        "options": ["3", "4", "5", "6"],
+        "answer": "4"
+    }
+]
+
+random.shuffle(questions)
+
+# Global variables
+score = 0
+q_index = 0
+timer_sec = 10
+
+def save_score():
+    with open("scores.txt", "a") as file:
+        file.write(f"Score: {score} / {len(questions)}\n")
+
+def start_timer():
+    global timer_sec
+    if timer_sec > 0:
+        timer_label.config(text=f"Time left: {timer_sec}s")
+        timer_sec -= 1
+        root.after(1000, start_timer)
+    else:
+        next_question()
+
+def check_answer(selected):
+    global score
+    if selected == questions[q_index]["answer"]:
+        score += 1
+    next_question()
+
+def next_question():
+    global q_index, timer_sec
+    q_index += 1
+    timer_sec = 10
+
+    if q_index >= len(questions):
+        save_score()
+        messagebox.showinfo("Quiz Completed", f"Your Score: {score}/{len(questions)}")
+        root.destroy()
+        return
+
+    display_question()
+    start_timer()
+
+def display_question():
+    question_label.config(text=questions[q_index]["question"])
+    
+    options = questions[q_index]["options"]
+    for i in range(4):
+        button_list[i].config(text=options[i], command=lambda opt=options[i]: check_answer(opt))
+
+# GUI Setup
+root = tk.Tk()
+root.title("Python Quiz App")
+root.geometry("450x350")
+root.configure(bg="#e5f5ff")
+
+title_label = tk.Label(root, text="Quiz App", font=("Arial", 20, "bold"), bg="#e5f5ff")
+title_label.pack(pady=10)
+
+timer_label = tk.Label(root, text=f"Time left: {timer_sec}s", font=("Arial", 12), fg="red", bg="#e5f5ff")
+timer_label.pack(pady=5)
+
+question_label = tk.Label(root, text="", font=("Arial", 14), wraplength=380, bg="#e5f5ff")
+question_label.pack(pady=20)
+
+button_list = []
+for i in range(4):
+    btn = tk.Button(root, text="", font=("Arial", 12), width=30, command=None)
+    btn.pack(pady=5)
+    button_list.append(btn)
+
+display_question()
+start_timer()
+
+root.mainloop()

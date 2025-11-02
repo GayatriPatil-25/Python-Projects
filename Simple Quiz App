@@ -1,0 +1,52 @@
+print("Welcome to the Python Quiz!")
+
+score = 0
+
+# Question 1
+print("\n1. What is the capital of India?")
+print("a) Mumbai")
+print("b) New Delhi")
+print("c) Kolkata")
+answer = input("Enter your answer (a/b/c): ").lower()
+
+if answer == "b":
+    print("✅ Correct!")
+    score += 1
+else:
+    print("❌ Wrong! The correct answer is b) New Delhi")
+
+# Question 2
+print("\n2. Which language is this quiz written in?")
+print("a) Java")
+print("b) Python")
+print("c) C++")
+answer = input("Enter your answer (a/b/c): ").lower()
+
+if answer == "b":
+    print("✅ Correct!")
+    score += 1
+else:
+    print("❌ Wrong! The correct answer is b) Python")
+
+# Question 3
+print("\n3. Who developed Python?")
+print("a) Elon Musk")
+print("b) Guido van Rossum")
+print("c) Mark Zuckerberg")
+answer = input("Enter your answer (a/b/c): ").lower()
+
+if answer == "b":
+    print("✅ Correct!")
+    score += 1
+else:
+    print("❌ Wrong! The correct answer is b) Guido van Rossum")
+
+print("\n✅ Quiz Completed!")
+print(f"Your Score: {score}/3")
+
+if score == 3:
+    print("🎉 Excellent! You're a genius!")
+elif score == 2:
+    print("🙂 Good Job! Keep learning.")
+else:
+    print("😕 Better luck next time!")
